@@ -1,6 +1,6 @@
 $ cat /tmp/claude-0/-home-user/51652339-d18a-563d-9dab-8f3af03ab4cd/scratchpad/repo_check2/amazon-ads-mcp-fix/Dockerfile
 
-# Amazon Ads MCP — overlay image with two build-time fixes:
+# Amazon Ads MCP — overlay image with three build-time fixes:
 #
 # 1. Sponsored Products / Brands v3 "HTTP 415 Unsupported Media Type" fix
 #    (patch.py) — forces the versioned Accept header on v3 endpoints.
@@ -15,6 +15,13 @@ $ cat /tmp/claude-0/-home-user/51652339-d18a-563d-9dab-8f3af03ab4cd/scratchpad/r
 #    this client_id — this patch alone does not do that, it's an Amazon
 #    Developer Console setting.
 #
+# 3. OAuth scope fix (patch_oauth_scope.py) — the base image requests the
+#    legacy scope string cpc_advertising:campaign_management, but this
+#    client_id's Login with Amazon security profile was granted the newer
+#    scope name advertising::campaign_management instead (confirmed via the
+#    Amazon Ads Advanced Tools Center "My Apps" page). Requesting the wrong
+#    string gets a 400 "unknown scope" from Amazon before login even loads.
+#
 # Base image: NetzSicht/amazon_ads_mcp (unchanged) — everything else
 # (dependencies, entrypoint) is inherited from it. Your Railway
 # "Custom Start Command" still applies:
@@ -28,3 +35,6 @@ RUN python3 /tmp/patch.py
 
 COPY patch_redirect_uri.py /tmp/patch_redirect_uri.py
 RUN python3 /tmp/patch_redirect_uri.py
+
+COPY patch_oauth_scope.py /tmp/patch_oauth_scope.py
+RUN python3 /tmp/patch_oauth_scope.py
