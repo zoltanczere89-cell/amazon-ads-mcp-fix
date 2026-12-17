@@ -1,5 +1,3 @@
-$ cat /tmp/claude-0/-home-user/51652339-d18a-563d-9dab-8f3af03ab4cd/scratchpad/repo_check2/amazon-ads-mcp-fix/Dockerfile
-
 # Amazon Ads MCP — overlay image with three build-time fixes:
 #
 # 1. Sponsored Products / Brands v3 "HTTP 415 Unsupported Media Type" fix
@@ -38,3 +36,8 @@ RUN python3 /tmp/patch_redirect_uri.py
 
 COPY patch_oauth_scope.py /tmp/patch_oauth_scope.py
 RUN python3 /tmp/patch_oauth_scope.py
+
+# 4. Secret path (patch_secret_path.py): with MCP_PATH set, the endpoint is
+#    only reachable on that path; plain /mcp returns 404.
+COPY patch_secret_path.py /tmp/patch_secret_path.py
+RUN python3 /tmp/patch_secret_path.py

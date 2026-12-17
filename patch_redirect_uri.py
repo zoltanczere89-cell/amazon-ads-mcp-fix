@@ -1,5 +1,3 @@
-$ cat /tmp/claude-0/-home-user/51652339-d18a-563d-9dab-8f3af03ab4cd/scratchpad/repo_check2/amazon-ads-mcp-fix/patch_redirect_uri.py
-
 #!/usr/bin/env python3
 """Build-time patch for NetzSicht/amazon_ads_mcp.
 
